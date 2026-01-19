@@ -3,15 +3,19 @@ import time
 from ftplib import FTP
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
+from dotenv import load_dotenv
+
+# Cargar variables de entorno
+load_dotenv()
 
 # ======================
 # CONFIGURACIÓN
 # ======================
-LOCAL_DIR = "./"
-FTP_HOST = "93.127.209.144"
-FTP_USER = "u434375413.collapi"
-FTP_PASS = "wQdo#XC3Tys~L2!W"
-FTP_REMOTE_DIR = "/"
+LOCAL_DIR = os.getenv("LOCAL_DIR", "./")
+FTP_HOST = os.getenv("FTP_HOST")
+FTP_USER = os.getenv("FTP_USER")
+FTP_PASS = os.getenv("FTP_PASS")
+FTP_REMOTE_DIR = os.getenv("FTP_REMOTE_DIR", "/")
 
 EXTENSIONES_VALIDAS = (".wav", ".mp3", ".ogg", ".m4a",".webm")
 
