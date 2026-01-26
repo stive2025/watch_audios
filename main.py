@@ -5,12 +5,8 @@ from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 from dotenv import load_dotenv
 
-# Cargar variables de entorno
 load_dotenv()
 
-# ======================
-# CONFIGURACIÓN
-# ======================
 LOCAL_DIR = os.getenv("LOCAL_DIR", "./")
 FTP_HOST = os.getenv("FTP_HOST")
 FTP_USER = os.getenv("FTP_USER")
@@ -19,9 +15,6 @@ FTP_REMOTE_DIR = os.getenv("FTP_REMOTE_DIR", "/")
 
 EXTENSIONES_VALIDAS = (".wav", ".mp3", ".ogg", ".m4a",".webm")
 
-# ======================
-# SUBIR ARCHIVO FTP
-# ======================
 def subir_audio_ftp(filepath):
     filename = os.path.basename(filepath)
 
@@ -40,10 +33,6 @@ def subir_audio_ftp(filepath):
 
     except Exception as e:
         print(f"❌ Error con {filename}: {e}")
-
-# ======================
-# EVENT HANDLER
-# ======================
 class AudioHandler(FileSystemEventHandler):
     def on_created(self, event):
         if event.is_directory:
@@ -69,9 +58,6 @@ class AudioHandler(FileSystemEventHandler):
             except FileNotFoundError:
                 pass
 
-# ======================
-# MAIN
-# ======================
 if __name__ == "__main__":
     event_handler = AudioHandler()
     observer = Observer()
